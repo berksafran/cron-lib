@@ -56,7 +56,7 @@ console.log(schedule);
 - Hours: `0-23`
 - Day of month: `1-31`
 - Month: `1-12`
-- Day of week: `0-6` where `0` represents Sunday (value `7` is accepted and normalized to `0`)
+- Day of week: `0-6` where `0` represents Sunday
 
 ## Core Concepts
 
