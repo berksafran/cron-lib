@@ -30,7 +30,6 @@ const fieldConfigs: Record<CronFieldKey, FieldConfig> = {
     label: "day of week",
     min: 0,
     max: 6,
-    allowSevenAsZero: true,
   },
 };
 

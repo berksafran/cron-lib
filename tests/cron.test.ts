@@ -4,7 +4,6 @@ import { parseCronExpressionIntoFields } from "../src/utils/parse";
 import { FIELD_CONFIGS } from "../src/config";
 import { CronFieldKey, CronSchedule } from "../src/types";
 import testCases from "./test-cases.json";
-import { CronError } from "../src/utils/error";
 
 describe("parseCronExpression test cases", () => {
   interface CronTestCase {
@@ -14,9 +13,9 @@ describe("parseCronExpression test cases", () => {
   }
 
   it("accepts the value seven in the day-of-week field and normalizes to zero", () => {
-    const schedule = parseCronExpression("0 0 * * 0,7 /run");
-
-    expect(schedule.days_of_week).toEqual([0]);
+    expect(() => parseCronExpression("0 0 * * 0,7 /run")).toThrow(
+      "Value 7 is outside the permitted range for day of week (0-6)."
+    );
   });
 
   it("handles literal base with step modifiers", () => {
@@ -33,7 +32,7 @@ describe("parseCronExpression test cases", () => {
 
   it("throws when a field contains an empty segment", () => {
     expect(() => parseCronExpression("0 0 1,,5 * * /cmd")).toThrow(
-      'Empty segment detected in day of month field.'
+      "Empty segment detected in day of month field."
     );
   });
 

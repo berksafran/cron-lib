@@ -23,6 +23,12 @@ export function parseCronExpressionIntoFields(
     throw new CronError().expressionString();
   }
 
+  // Check for too many fields (more than 5 fields + command)
+  const fields = expression.trim().split(/\s+/);
+  if (fields.length > 6) {
+    throw new CronError().expressionFields();
+  }
+
   const match = expression.match(CRON_FIELD_PATTERN);
 
   if (!match) {
@@ -106,10 +112,6 @@ export function parseNumericValue(
   }
 
   let value = Number(token);
-
-  if (config.allowSevenAsZero && value === 7) {
-    value = 0;
-  }
 
   if (value < config.min || value > config.max) {
     throw new CronError().invalidRange(

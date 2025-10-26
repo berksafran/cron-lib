@@ -31,5 +31,4 @@ export interface FieldConfig {
   label: string;
   min: number;
   max: number;
-  allowSevenAsZero?: boolean;
 }
